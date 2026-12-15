@@ -1,14 +1,9 @@
 ---
-import { Image } from "astro:assets";
-import logo from "../assets/images/logo-horizontal.svg";
 const pathname = Astro.url.pathname.replace(/\/$/, "");
 ---
 
 <nav aria-label="Main navigation">
-  <a href="/" class="home-link" aria-label="Front-End Fire home">
-    <Image src={logo} alt="" />
-    <span>Front-End Fire</span>
-  </a>
+  <a href="/" class="home-link" aria-label="Devs in the Loop home">Devs in the Loop</a>
   <div class="nav-links">
     <a href="/all" aria-current={pathname === "/all" ? "page" : undefined}>Episodes</a>
     <a href="/about" aria-current={pathname === "/about" ? "page" : undefined}>About</a>
@@ -33,19 +28,11 @@ const pathname = Astro.url.pathname.replace(/\/$/, "");
   }
 
   .home-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
     font-weight: 500;
     color: var(--off-white);
     font-size: clamp(1rem, 2vw, 1.125rem);
     letter-spacing: -0.02em;
     white-space: nowrap;
-  }
-
-  .home-link img {
-    height: 2rem;
-    width: auto;
   }
 
   .nav-links {
