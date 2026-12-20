@@ -1,0 +1,4 @@
+Video: /Users/tj/Desktop/174.mp4
+A: 00:50
+B: 30:51
+C: 15:49
