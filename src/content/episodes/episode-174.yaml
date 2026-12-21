@@ -1,0 +1,51 @@
+number: 174
+type: news
+title: "The End of the Front-End Developer"
+date: 2026-12-21
+teaser: >
+  It's the end of front end developers as we know them! 🔥 And we're rebranding this podcast for 2027 as AI reshapes what it means to be a developer. We talk specialization, staying motivated, and why product thinking matters more than ever. Same hosts, new era!
+description: >
+  2026 has been a year of unprecedented change for the world of web development: it’s the year that AI agents got good. So good that by year’s end we are able to have them build complex features (and verify they actually did it correctly) with little oversight, and that’s a truly unsettling place to be as developers who’ve made careers out of knowing specific programming languages, teasing apart complex systems, and being experts in things like frontend development, dev ops, or accessibility. Now AI is as good or better than us in all of those things and more.
+
+
+  In order to keep pace with the changes we’re pivoting the podcast accordingly. Starting in 2027, we’ll no longer be Front-end Fire because there’s less and less call for CSS experts or front-end engineers (AI can shore up our unfamiliarity with a particular language or framework or tool nowadays), and more focus on “product focused engineers”: people who can identify a problem and come up with a solution fix it.
+
+
+  It will still be the three of us hosting, we’ll still be keeping tabs on what’s happening in the web development world and telling you all about it, but just with a slightly broader focus as AI continues to upend our industry in ways we can’t even imagine yet.
+
+
+  That announcement segues nicely into the rest of our episode where we discuss if specialization is still a thing for web developers going forward, how we find satisfaction in our work now and stay motivated that we’re not the ones writing the code (our agents are), and how to keep up with the changes and stay employable today. Because grinding leet code problems and traversing binary trees on a whiteboard isn’t it.
+
+
+  Even though things are changing faster than ever before we want to say thank you, Front-end Fire listeners! We wouldn’t be here without you, and we’re excited for you to join us on our next iteration of the podcast in 2027. Wishing you a wonderful holiday season, and we’ll be back in a couple of weeks to keep entertaining you.
+duration: "51:02"
+chapters:
+  - title: Rebrand announcement
+    start: "00:36"
+  - title: Does specialization matter anymore?
+    start: "05:21"
+  - title: How are we coping? How do we move forward?
+    start: "12:46"
+  - title: Our recommendations for developers
+    start: "24:52"
+  - title: What’s making us happy
+    start: "41:59"
+hosts:
+  - paige
+  - jack
+  - tj
+links:
+  - text: Ground beef chopper
+    url: https://www.target.com/p/oxo-nylon-ground-meat-chopper/-/A-90310407
+  - text: best damn chili recipe
+    url: https://www.allrecipes.com/recipe/233613/best-damn-chili/
+  - text: Advent of Puzzles site
+    url: https://adventofpuzzles.io/
+  - text: non stick silicone baking mats
+    url: https://www.bakedeco.com/product/demarle-silpat-non-stick-baking-mat-16-12-x-24-12-full-size-657
+  - text: Reusable silicon lid wraps
+    url: https://www.amazon.com/dp/B0CHZ69ZFN?th=1
+audio: https://www.buzzsprout.com/2226499/episodes/20303960-174-the-end-of-the-front-end-developer.mp3
+spotify: https://open.spotify.com/episode/18mns4OpcPydO7RBqssA0n
+apple: https://podcasts.apple.com/us/podcast/174-the-end-of-the-front-end-developer/id1700169000?i=1000808661770
+youtube: https://youtu.be/mKMaCUSO2o0?si=11S64ZpXDUuNh3r0
