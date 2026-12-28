@@ -1,5 +1,11 @@
 {
   "name": "devs-in-the-loop",
+  "description": "Website for the Devs in the Loop podcast.",
+  "homepage": "https://devsintheloop.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Blue-Collar-Coder/devsintheloop.com.git"
+  },
   "type": "module",
   "version": "0.0.1",
   "scripts": {
