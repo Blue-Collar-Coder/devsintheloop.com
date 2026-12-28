@@ -24,8 +24,9 @@ hosts:
   - paige
   - tj
 guests:
-  - name: Adam Argyle, Staff Design Engineer at Shopify
+  - name: Adam Argyle
     url: https://nerdy.dev
+    intro: Staff Design Engineer at Shopify
 links:
   - text: Adam's Argyle Ink website
     url: https://argyleink.com/

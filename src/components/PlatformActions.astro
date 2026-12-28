@@ -3,6 +3,7 @@ import apple from "../assets/images/apple-icon.svg?raw";
 import spotify from "../assets/images/spotify-icon.svg?raw";
 import rss from "../assets/images/rss-icon.svg?raw";
 import youtube from "../assets/images/youtube-icon.svg?raw";
+import { podcast } from "../lib/podcast";
 
 interface Props {
   showText?: boolean;
@@ -12,7 +13,7 @@ const { showText = true } = Astro.props;
 ---
 
 <a
-  href="https://podcasts.apple.com/us/podcast/id1700169000"
+  href={podcast.platforms.apple}
   target="_blank"
   class="media-action"
   aria-label="Listen on Apple Podcasts"
@@ -22,7 +23,7 @@ const { showText = true } = Astro.props;
   {showText && " Apple"}
 </a>
 <a
-  href="https://open.spotify.com/show/0MFC3eW0j1U9HC5U1dUZ0Y"
+  href={podcast.platforms.spotify}
   target="_blank"
   class="media-action"
   aria-label="Listen on Spotify"
@@ -33,7 +34,7 @@ const { showText = true } = Astro.props;
 </a>
 
 <a
-  href="https://www.youtube.com/@DevsInTheLoop"
+  href={podcast.platforms.youtube}
   target="_blank"
   class="media-action"
   aria-label="Subscribe on YouTube"
@@ -44,7 +45,7 @@ const { showText = true } = Astro.props;
 </a>
 
 <a
-  href="https://feeds.buzzsprout.com/2226499.rss"
+  href={podcast.platforms.rss}
   target="_blank"
   class="media-action"
   title={showText ? "" : "RSS Feed"}

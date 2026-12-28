@@ -1,5 +1,6 @@
 ---
 import PlatformActions from "./PlatformActions.astro";
+import { podcast } from "../lib/podcast";
 ---
 
 <footer>
@@ -10,7 +11,7 @@ import PlatformActions from "./PlatformActions.astro";
     </a>
     <a
       class="media-action"
-      href="https://x.com/DevsInTheLoop"
+      href={podcast.platforms.x}
       target="_blank">@DevsInTheLoop</a
     >
   </p>

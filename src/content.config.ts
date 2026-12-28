@@ -6,7 +6,9 @@ const hosts = defineCollection({
   loader: glob({ pattern: "**/*.yaml", base: "./src/content/hosts" }),
   schema: z.object({
     name: z.string(),
-    website: z.string()
+    website: z.string(),
+    bio: z.string(),
+    image: z.string()
   })
 });
 
@@ -19,7 +21,7 @@ const episodes = defineCollection({
     date: z.coerce.date(),
     teaser: z.string().optional(),
     description: z.string(),
-    duration: z.string(),
+    duration: z.string().regex(/^\d+(?::[0-5]\d){1,2}$/),
     chapters: z
       .array(
         z.object({

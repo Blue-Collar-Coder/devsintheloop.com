@@ -8,8 +8,9 @@ import EpisodeCard from "../components/EpisodeCard.astro";
 import Footer from "../components/Footer.astro";
 
 import logo from "../assets/images/devs-in-the-loop-mark.png";
+import { hostPath, homepageStructuredData, podcast } from "../lib/podcast";
 
-const tagline = "A weekly podcast (and coping mechanism) for developers figuring out the future of software development together.";
+const { tagline } = podcast;
 const hosts = await getCollection("hosts");
 const episodes = await getCollection("episodes");
 episodes.sort((a, b) => b.data.number - a.data.number);
@@ -18,14 +19,15 @@ const latestEpisode = (episodes ?? []).shift();
 ---
 
 <Layout
-  title={`Devs in the Loop - ${tagline}`}
-  description={tagline}
+  title={`${podcast.name} | AI & Software Development Podcast`}
+  description="A weekly podcast about AI coding tools, software development, and the future of engineering with Jack Herrington, Paige Niedringhaus, and TJ VanToll."
+  structuredData={homepageStructuredData(new URL("/", Astro.site), hosts)}
 >
   <header class="hero">
     <div class="hero-content">
       <div class="show-intro">
         <h1>Devs in the Loop</h1>
-        <p class="tagline">{tagline}</p>
+        <p class="tagline">{tagline} Formerly {podcast.formerName}.</p>
         <p class="byline">
           Hosted by{" "}
           {
@@ -34,7 +36,7 @@ const latestEpisode = (episodes ?? []).shift();
                 {index > 0 && " "}
                 <span>
                   {index > 0 && index === hosts.length - 1 && "and "}
-                  <a href="/about">{host.data.name}</a>{index < hosts.length - 1 && ","}
+                  <a href={hostPath(host)}>{host.data.name}</a>{index < hosts.length - 1 && ","}
                 </span>
               </>
             ))

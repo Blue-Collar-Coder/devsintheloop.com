@@ -24,7 +24,7 @@ hosts:
   - tj
 guests:
   - name: Rob Eisenberg
-    url: https://gomakethings.com/
+    url: https://www.linkedin.com/in/robeisenberg/
 links:
   - text: Rob on Twitter @EisenbergEffect
     url: https://x.com/eisenbergeffect

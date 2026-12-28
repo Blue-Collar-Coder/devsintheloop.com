@@ -1,19 +1,42 @@
 ---
+import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
 import Footer from "../components/Footer.astro";
 import PageHeader from "../components/PageHeader.astro";
+import { hostPerson, podcast, podcastReference } from "../lib/podcast";
+
+const site = new URL("/", Astro.site);
+const hosts = await getCollection("hosts");
+hosts.sort((a, b) => a.data.name.localeCompare(b.data.name));
+const people = hosts.map((host) => ({
+  ...hostPerson(host, site),
+  description: host.data.bio,
+  image: new URL(host.data.image, site).href
+}));
 ---
 
 <Layout
   title="About | Devs in the Loop"
   description="Devs in the Loop is a weekly podcast for developers figuring out the future of software development together."
+  structuredData={[
+    {
+      "@type": "AboutPage",
+      "@id": new URL("/about/", site).href,
+      url: new URL("/about/", site).href,
+      name: "About Devs in the Loop",
+      isPartOf: { "@id": new URL("/#website", site).href },
+      about: podcastReference(site),
+      mainEntity: people.map((person) => ({ "@id": person["@id"] }))
+    },
+    ...people
+  ]}
 >
   <PageHeader title="About" />
 
   <main class="about-content">
     <section class="intro">
       <p>
-        Devs in the Loop is a weekly podcast (and coping mechanism) for developers figuring out the future of software development together.
+        {podcast.name} is a weekly podcast (and coping mechanism) for developers figuring out the future of software development together. Formerly {podcast.formerName}.
       </p>
       <p>
         Join Jack Herrington, Paige Niedringhaus, and TJ VanToll as they break down the news, tools, AI, and trends shaping how we build software, with practical insights, honest conversations, and a little fun along the way.
@@ -26,29 +49,15 @@ import PageHeader from "../components/PageHeader.astro";
     <section class="hosts">
       <h2>Hosts</h2>
       <div class="hosts-grid">
-        <div class="host-card">
-          <img src="/jack.jpg" alt="Jack Herrington" class="host-image" />
-          <div class="host-content">
-            <h3>Jack Herrington</h3>
-            <p>Jack Herrington is a principal full stack engineer, author and YouTuber who is trying to bring a practical approach to engineering and education to developers at all skill levels.</p>
+        {hosts.map((host) => (
+          <div class="host-card" id={host.id}>
+            <img src={host.data.image} alt={host.data.name} class="host-image" />
+            <div class="host-content">
+              <h3><a href={host.data.website}>{host.data.name}</a></h3>
+              <p>{host.data.bio}</p>
+            </div>
           </div>
-        </div>
-        
-        <div class="host-card">
-          <img src="/paige.jpg" alt="Paige Niedringhaus" class="host-image" />
-          <div class="host-content">
-            <h3>Paige Niedringhaus</h3>
-            <p>Paige Niedringhaus is a full-stack software engineer, technical writer, and podcast host. She is a Lead Software Engineer at AllSpice, working at the intersection of hardware and software. Previously a Staff Engineer at Blues and a Senior Engineer at The Home Depot, she enjoys exploring AI and modern web technologies.</p>
-          </div>
-        </div>
-        
-        <div class="host-card">
-          <img src="/tj.jpg" alt="TJ VanToll" class="host-image" />
-          <div class="host-content">
-            <h3>TJ VanToll</h3>
-            <p>TJ VanToll is a software developer, tech author, speaker, and podcast host. TJ has over 15 years of front-end development experience, including time spent working on the jQuery, NativeScript, and Kendo UI teams. Nowadays, TJ works as a Principal Developer Advocate at Blues.</p>
-          </div>
-        </div>
+        ))}
       </div>
     </section>
 

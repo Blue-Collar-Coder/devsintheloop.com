@@ -23,8 +23,9 @@ hosts:
   - paige
   - tj
 guests:
-  - name: Matt DeBergalis, CTO and co-founder of Apollo
-    url: https://www.apollographql.com/leadership
+  - name: Matt DeBergalis
+    url: https://www.linkedin.com/in/debergalis
+    intro: CTO and co-founder of Apollo
 links:
   - text: Apollo GraphQL website
     url: https://www.apollographql.com/

@@ -1,17 +1,21 @@
 ---
 import HeaderNav from "../components/HeaderNav.astro";
 import showCover from "../assets/images/devs-in-the-loop.jpg";
+import { podcast, type SchemaNode } from "../lib/podcast";
 interface Props {
   title: string;
   description: string;
   image?: string;
   imageAlt?: string;
   contentMaxWidth?: string;
+  structuredData?: SchemaNode[];
 }
 
-const { title, description, image, imageAlt = image ? title : "Devs in the Loop podcast cover", contentMaxWidth = "70rem" } = Astro.props;
+const { title, description, image, imageAlt = image ? title : "Devs in the Loop podcast cover", contentMaxWidth = "70rem", structuredData } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL(image ?? showCover.src, Astro.site);
+// An episode description can contain HTML-like text, including a closing script tag.
+const jsonLd = structuredData && JSON.stringify({ "@context": "https://schema.org", "@graph": structuredData }).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
@@ -20,7 +24,7 @@ const socialImage = new URL(image ?? showCover.src, Astro.site);
     <meta charset="UTF-8" />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    <meta property="og:site_name" content="Devs in the Loop" />
+    <meta property="og:site_name" content={podcast.name} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
@@ -36,6 +40,7 @@ const socialImage = new URL(image ?? showCover.src, Astro.site);
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    {jsonLd && <script type="application/ld+json" is:inline set:html={jsonLd} />}
   </head>
   <body style={{ "--max-width": contentMaxWidth }}>
     {Astro.url.pathname !== "/" && (
