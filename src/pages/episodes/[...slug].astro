@@ -33,7 +33,7 @@ const videoId = youtubeUrl?.hostname === "youtu.be"
 const embedUrl = videoId && /^[\w-]{11}$/.test(videoId)
   ? `https://www.youtube-nocookie.com/embed/${videoId}`
   : undefined;
-const title = `${episode.data.title} | Ep ${episode.data.number} | Front-End Fire`;
+const title = `${episode.data.title} | Ep ${episode.data.number} | Devs in the Loop`;
 const description = episode.data.teaser || episode.data.description.substring(0, 200) + "...";
 // Unlike maxresdefault, hqdefault is available even for videos without HD thumbnails.
 // Social crawlers cannot run the player’s client-side image fallback.
@@ -258,7 +258,7 @@ const timestamps = embedUrl && videoId
   const shareLinks: Record<string, string> = {
     x: `https://twitter.com/intent/tweet?text=${encodeURIComponent(`${episodeTitle}\r\n${shareUrl}`)}`,
     linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`,
-    email: `mailto:?subject=${encodeURIComponent(episodeTitle)}&body=${encodeURIComponent(`Check out this episode from the Front-End Fire podcast\r\n\r\n${shareUrl}`)}`,
+    email: `mailto:?subject=${encodeURIComponent(episodeTitle)}&body=${encodeURIComponent(`Check out this episode from the Devs in the Loop podcast\r\n\r\n${shareUrl}`)}`,
     facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`
   };
 

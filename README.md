@@ -1,4 +1,4 @@
-# Front-End Fire
+# Devs in the Loop
 
 Requires Node.js 22.23.4 or newer.
 
@@ -28,7 +28,7 @@ Inside of your Astro project, you'll see the following folders and files:
 ```text
 /
 ├── public/
-│   └── favicon.svg
+│   └── favicon.png
 ├── src/
 │   ├── components/
 │   │   └── Card.astro

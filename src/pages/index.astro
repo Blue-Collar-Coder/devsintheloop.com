@@ -7,8 +7,9 @@ import PlatformActions from "../components/PlatformActions.astro";
 import EpisodeCard from "../components/EpisodeCard.astro";
 import Footer from "../components/Footer.astro";
 
-import logo from "../assets/images/logo-with-text.svg";
+import logo from "../assets/images/devs-in-the-loop-mark.png";
 
+const tagline = "A weekly podcast (and coping mechanism) for developers figuring out the future of software development together.";
 const hosts = await getCollection("hosts");
 const episodes = await getCollection("episodes");
 episodes.sort((a, b) => b.data.number - a.data.number);
@@ -17,29 +18,42 @@ const latestEpisode = (episodes ?? []).shift();
 ---
 
 <Layout
-  title="Front-End Fire - A weekly front-end news podcast"
-  description="A weekly podcast that helps you stay up to date on the front-end world"
+  title={`Devs in the Loop - ${tagline}`}
+  description={tagline}
 >
-  <header>
-    <Image src={logo} alt="Front-End Fire Logo" class="logo" />
-    <h1 class="sr-only">Front-End Fire</h1>
-    <p class="tagline">
-      A weekly podcast that helps you stay up to date on the front-end world.
-    </p>
-    <p class="byline">
-      Hosted by{" "}
-      {
-        hosts.map((host, index, arr) => (
-          <span>
-          {index === arr.length - 1 ? "and " : ""}
-            <a href="/about">{host.data.name}</a><!--
-            -->{index < arr.length - 1 ? ", " : ""}
-          </span>
-        ))
-      }. 
-    </p>
-    <div class="subscribe-bar">
-      <PlatformActions />
+  <header class="hero">
+    <div class="hero-content">
+      <div class="show-intro">
+        <h1>Devs in the Loop</h1>
+        <p class="tagline">{tagline}</p>
+        <p class="byline">
+          Hosted by{" "}
+          {
+            hosts.map((host, index) => (
+              <>
+                {index > 0 && " "}
+                <span>
+                  {index > 0 && index === hosts.length - 1 && "and "}
+                  <a href="/about">{host.data.name}</a>{index < hosts.length - 1 && ","}
+                </span>
+              </>
+            ))
+          }.
+        </p>
+        <div class="subscribe-bar">
+          <PlatformActions />
+        </div>
+      </div>
+      <Image
+        src={logo}
+        alt=""
+        width={896}
+        widths={[320, 480, 896]}
+        sizes="(max-width: 26rem) 58vw, (max-width: 44rem) 15rem, (max-width: 80rem) 34vw, 448px"
+        loading="eager"
+        fetchpriority="high"
+        class="brand-mark"
+      />
     </div>
   </header>
   <main>
@@ -68,72 +82,98 @@ const latestEpisode = (episodes ?? []).shift();
     max-width: 100rem;
   }
 
-  header {
-    padding: 1em;
-    background: #3d3c40 linear-gradient(#161619, #3d3c40);
+  .hero {
+    background: var(--base-color-dark);
     color: var(--off-white);
   }
-  header > * {
-    max-width: 53rem;
-    margin-left: auto;
-    margin-right: auto;
-  }
 
-  audio {
-    width: 25rem;
-    max-width: 100%;
-    margin-top: 0.25em;
-  }
-
-  audio::-webkit-media-controls-enclosure {
-    background: var(--primary-color);
-    border-radius: 4px;
-  }
-
-  .logo,
-  .tagline,
-  .subscribe-bar {
-    display: block;
+  .hero-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1rem, 3.5vw, 3.5rem);
     width: var(--content-width);
-    max-width: var(--max-width);
-    margin: 0.25rem auto;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-block: clamp(2.5rem, 6vw, 5.5rem);
   }
 
-  .byline,
-  .subscribe-bar {
-    margin-top: 1em;
-    text-align: center;
-  }
-
-  .byline {
-    a, a:visited {
-      color: var(--primary-color)
-    }
-
-    /* This is meant to prevent odd line breaks. "and TJ VanToll" should break to new line, not "VanToll" */
-    > span {
-      display: inline-block;
-    }
-    
-    > span + span {
-      margin-left: 0.35em;
-    }
-  }
-
-  .logo {
+  .brand-mark {
+    width: 100%;
+    max-width: 28rem;
     height: auto;
+    justify-self: center;
+  }
+
+  .show-intro h1 {
+    margin: 0;
+    font-size: clamp(2.75rem, 5.4vw, 5.5rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    text-wrap: balance;
   }
 
   .tagline {
-    font-size: clamp(1.25rem, 4vw, 2.625rem);
-    line-height: 1.25;
-    font-weight: 200;
+    max-width: 42ch;
+    margin: 1rem 0 0;
+    color: #d9d6d2;
+    font-size: clamp(1.125rem, 1.75vw, 1.5rem);
+    line-height: 1.45;
+    text-wrap: pretty;
   }
 
-  @media (max-width: 600px) {
+  .byline {
+    margin: 1.25rem 0 0;
+    font-size: 1rem;
+    color: #d9d6d2;
+
+    a, a:visited {
+      color: var(--primary-color-light);
+    }
+
+    > span {
+      display: inline-block;
+    }
+  }
+
+  .subscribe-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #ffffff26;
+    font-size: 1rem;
+  }
+
+  .subscribe-bar :global(.media-action) {
+    margin-left: 0;
+  }
+
+  @media (max-width: 44rem) {
+    .hero-content {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+      padding-block: 2rem 2.5rem;
+      text-align: center;
+    }
+
+    .brand-mark {
+      grid-row: 1;
+      width: min(64%, 15rem);
+    }
+
+    .show-intro h1 {
+      font-size: clamp(2.125rem, 8.5vw, 3.75rem);
+    }
+
     .tagline {
-      font-size: clamp(1.375rem, 4vw, 2.625rem);
-      font-weight: 300;
+      margin-inline: auto;
+    }
+
+    .subscribe-bar {
+      justify-content: center;
     }
   }
 
