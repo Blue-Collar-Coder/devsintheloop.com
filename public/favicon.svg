@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Devs in the Loop</title>
-  <defs>
-    <path id="arrow" d="M8.6 29.5a23.5 23.5 0 0 1 40-14.1l3.9-3.9L55.6 28l-16.5-3.1L43 21a15.5 15.5 0 0 0-26.4 9.4 4 4 0 0 1-8-.9Z"/>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="#161619"/>
-  <use href="#arrow" fill="#ffc553"/>
-  <use href="#arrow" fill="#ff7b16" transform="rotate(180 32 32)"/>
-</svg>

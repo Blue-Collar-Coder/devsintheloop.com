@@ -1,5 +1,6 @@
 ---
 import HeaderNav from "../components/HeaderNav.astro";
+import showCover from "../assets/images/devs-in-the-loop.jpg";
 interface Props {
   title: string;
   description: string;
@@ -8,7 +9,9 @@ interface Props {
   contentMaxWidth?: string;
 }
 
-const { title, description, image, imageAlt = title, contentMaxWidth = "70rem" } = Astro.props;
+const { title, description, image, imageAlt = image ? title : "Devs in the Loop podcast cover", contentMaxWidth = "70rem" } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const socialImage = new URL(image ?? showCover.src, Astro.site);
 ---
 
 <!doctype html>
@@ -16,23 +19,21 @@ const { title, description, image, imageAlt = title, contentMaxWidth = "70rem" }
   <head>
     <meta charset="UTF-8" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
     <meta property="og:site_name" content="Devs in the Loop" />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    {image && (
-      <>
-        <meta property="og:image" content={image} />
-        <meta property="og:image:alt" content={imageAlt} />
-        <meta name="twitter:image" content={image} />
-        <meta name="twitter:image:alt" content={imageAlt} />
-      </>
-    )}
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={imageAlt} />
     <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
   </head>
