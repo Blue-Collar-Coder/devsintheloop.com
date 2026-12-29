@@ -49,9 +49,9 @@ const latestEpisode = (episodes ?? []).shift();
       <Image
         src={logo}
         alt=""
-        width={896}
-        widths={[320, 480, 896]}
-        sizes="(max-width: 26rem) 58vw, (max-width: 44rem) 15rem, (max-width: 80rem) 34vw, 448px"
+        width={1056}
+        widths={[320, 480, 576, 896, 1056]}
+        sizes="(max-width: 26rem) 58vw, (max-width: 44rem) 15rem, (min-width: 80rem) min(40vw, 33rem), 34vw"
         loading="eager"
         fetchpriority="high"
         class="brand-mark"
@@ -101,6 +101,17 @@ const latestEpisode = (episodes ?? []).shift();
     max-width: 28rem;
     height: auto;
     justify-self: center;
+  }
+
+  @media (min-width: 80rem) {
+    .hero-content {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      column-gap: 2rem;
+    }
+
+    .brand-mark {
+      max-width: 33rem;
+    }
   }
 
   .show-intro h1 {
