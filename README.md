@@ -37,3 +37,5 @@ npm run dev
 ## Deployment
 
 Netlify uses the settings in `netlify.toml` to build the site from `main` for [devsintheloop.com](https://devsintheloop.com).
+
+After each successful production deploy, the local Netlify IndexNow plugin submits newly published, updated, or removed sitemap URLs. It caches the HTML fingerprints from the last accepted submission, so unchanged pages are skipped. The initial deploy submits the full sitemap, and a failed submission is retried on the next production deploy.
