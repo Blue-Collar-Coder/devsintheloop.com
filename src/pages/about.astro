@@ -36,7 +36,7 @@ const people = hosts.map((host) => ({
   <main class="about-content">
     <section class="intro">
       <p>
-        {podcast.name} is a weekly podcast (and coping mechanism) for developers figuring out the future of software development together. Formerly {podcast.formerName}.
+        {podcast.name} is a weekly podcast (and coping mechanism) for developers figuring out the future of software development together.
       </p>
       <p>
         Join Jack Herrington, Paige Niedringhaus, and TJ VanToll as they break down the news, tools, AI, and trends shaping how we build software, with practical insights, honest conversations, and a little fun along the way.
@@ -294,7 +294,7 @@ const people = hosts.map((host) => ({
   }
 
   .intro {
-    font-size: clamp(1.2rem, 1.5vw, 1.8rem);
+    font-size: var(--font-size-lead);
     line-height: 1.6;
     margin: 0 0 4rem;
   }
@@ -340,13 +340,13 @@ const people = hosts.map((host) => ({
   .host-card h3 {
     color: var(--primary-color);
     margin: 0 0 1rem 0;
-    font-size: clamp(1.3rem, 1.625vw, 1.95rem);
+    font-size: var(--font-size-subheading);
   }
 
   .host-card p {
     margin: 0 0 1rem 0;
     line-height: 1.4;
-    font-size: clamp(1rem, 1.25vw, 1.5rem);
+    font-size: var(--font-size-body);
   }
 
   .sponsoring {

@@ -7,11 +7,10 @@ interface Props {
   description: string;
   image?: string;
   imageAlt?: string;
-  contentMaxWidth?: string;
   structuredData?: SchemaNode[];
 }
 
-const { title, description, image, imageAlt = image ? title : "Devs in the Loop podcast cover", contentMaxWidth = "70rem", structuredData } = Astro.props;
+const { title, description, image, imageAlt = image ? title : "Devs in the Loop podcast cover", structuredData } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL(image ?? showCover.src, Astro.site);
 // An episode description can contain HTML-like text, including a closing script tag.
@@ -42,12 +41,10 @@ const jsonLd = structuredData && JSON.stringify({ "@context": "https://schema.or
     <title>{title}</title>
     {jsonLd && <script type="application/ld+json" is:inline set:html={jsonLd} />}
   </head>
-  <body style={{ "--max-width": contentMaxWidth }}>
-    {Astro.url.pathname !== "/" && (
-      <div class="site-masthead">
-        <div class="site-masthead-content"><HeaderNav /></div>
-      </div>
-    )}
+  <body>
+    <div class="site-masthead">
+      <div class="site-masthead-content"><HeaderNav /></div>
+    </div>
     <slot />
   </body>
 </html>
@@ -73,7 +70,18 @@ const jsonLd = structuredData && JSON.stringify({ "@context": "https://schema.or
     --primary-color-dark: #bc5008;
     --off-white: #f7f4ef;
     --content-width: 90vw;
-    --max-width: 70rem;
+    --max-width: 84rem;
+    --font-size-page-title: clamp(2.25rem, 3.9vw, 3.65rem);
+    --font-size-section-title: clamp(1.35rem, 1.8vw, 1.625rem);
+    --font-size-subheading: clamp(1.1875rem, 1.5vw, 1.375rem);
+    --font-size-lead: clamp(1.125rem, 1.5vw, 1.375rem);
+    --font-size-body: clamp(1.0625rem, 1.3vw, 1.1875rem);
+  }
+
+  @media (max-width: 480px) {
+    :root {
+      --font-size-page-title: clamp(2rem, 8.4vw, 2.5rem);
+    }
   }
 
   html {
@@ -97,7 +105,7 @@ const jsonLd = structuredData && JSON.stringify({ "@context": "https://schema.or
     flex-direction: column;
     min-height: 100%;
     margin: 0;
-    font-size: clamp(1rem, 1.25vw, 1.5rem);
+    font-size: var(--font-size-body);
     background-color: var(--off-white);
   }
 
@@ -138,7 +146,7 @@ const jsonLd = structuredData && JSON.stringify({ "@context": "https://schema.or
   .section-heading {
     margin: 2rem 0 1rem;
     color: var(--base-color-dark);
-    font-size: 1.8rem;
+    font-size: var(--font-size-section-title);
     text-decoration: underline;
     text-decoration-thickness: 0.15em;
     text-underline-offset: 0.2em;
@@ -148,7 +156,8 @@ const jsonLd = structuredData && JSON.stringify({ "@context": "https://schema.or
 
   h2 {
     color: var(--base-color-dark);
-    font-size: 1.8rem;
+    font-size: var(--font-size-section-title);
+    line-height: 1.3;
     margin-bottom: 1.5rem;
     text-decoration: underline;
     text-decoration-thickness: 0.15em;
@@ -159,13 +168,14 @@ const jsonLd = structuredData && JSON.stringify({ "@context": "https://schema.or
 
   h3 {
     color: var(--base-color-dark);
-    font-size: 1.4rem;
+    font-size: var(--font-size-subheading);
+    line-height: 1.4;
     margin: 2rem 0 1rem 0;
   }
 
   h4 {
     color: var(--base-color-dark);
-    font-size: 1.2rem;
+    font-size: var(--font-size-body);
     margin: 1.5rem 0 0.5rem 0;
     font-weight: 500;
   }

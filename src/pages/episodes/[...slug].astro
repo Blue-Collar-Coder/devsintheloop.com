@@ -5,7 +5,7 @@ import { getCollection, getEntries, type CollectionEntry } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import Footer from "../../components/Footer.astro";
 import YouTubePlayer from "../../components/YouTubePlayer.astro";
-import { episodeBreadcrumbs, episodeStructuredData, hostPath, isoDuration } from "../../lib/podcast";
+import { episodeBreadcrumbs, episodeStructuredData, isoDuration } from "../../lib/podcast";
 
 import emailIcon from "../../assets/images/email-icon.svg";
 import facebookIcon from "../../assets/images/facebook-icon.svg";
@@ -13,6 +13,7 @@ import linkIcon from "../../assets/images/link-icon.svg";
 import youtubeIcon from "../../assets/images/youtube-icon.svg";
 import appleIcon from "../../assets/images/apple-icon.svg";
 import spotifyIcon from "../../assets/images/spotify-icon.svg";
+import audioIcon from "../../assets/images/audio-icon.svg";
 import xIcon from "../../assets/images/x-icon.svg";
 import linkedinIcon from "../../assets/images/linkedin-icon.svg";
 
@@ -71,227 +72,177 @@ const structuredData = episodeStructuredData(
   description={description}
   image={socialImage}
   imageAlt={`Episode ${episode.data.number}: ${episode.data.title}`}
-  contentMaxWidth="80rem"
   structuredData={structuredData}
 >
+  <main class="episode-page">
+    <nav class="episode-breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        {breadcrumbs.map((breadcrumb, index) => (
+          <li>
+            {index === breadcrumbs.length - 1
+              ? <span aria-current="page">{breadcrumb.name}</span>
+              : <a href={breadcrumb.path}>{breadcrumb.name}</a>}
+          </li>
+        ))}
+      </ol>
+    </nav>
 
-
-  <main class:list={{ "without-video": !embedUrl }}>
-    <div class="episode-content">
-  <header class="episode-header">
-    <div class="episode-header-content">
-      <div class="episode-title-section">
-        <nav class="episode-breadcrumbs" aria-label="Breadcrumb">
-          <ol>
-            {breadcrumbs.map((breadcrumb, index) => (
-              <li>
-                {index === breadcrumbs.length - 1
-                  ? <span aria-current="page">{breadcrumb.name}</span>
-                  : <a href={breadcrumb.path}>{breadcrumb.name}</a>}
-              </li>
-            ))}
-          </ol>
-        </nav>
-        <div class="episode-number-display">
-          <span class="episode-number">Episode {episode.data.number}</span>
-          <span class="episode-date-group">
-            <span aria-hidden="true">|</span>
-            <time datetime={episode.data.date.toISOString()} class="episode-date">
-              {
-                episode.data.date.toLocaleDateString("en-US", {
-                  year: "numeric",
-                  month: "long",
-                  day: "numeric",
-                  timeZone: "UTC"
-                })
-              }
-            </time>
-          </span>
+    <div class:list={["episode-hero", { "without-video": !embedUrl }]}>
+      <header class="episode-header">
+        <h1 class="episode-title">{episode.data.title}</h1>
+        <div class="episode-metadata">
+          <time datetime={episode.data.date.toISOString()}>
+            {episode.data.date.toLocaleDateString("en-US", {
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+              timeZone: "UTC"
+            })}
+          </time>
+          <span aria-hidden="true">|</span>
           <time class="episode-duration" datetime={isoDuration(episode.data.duration)}>
             <span class="sr-only">Duration: </span>{episode.data.duration}
           </time>
         </div>
-        <h1 class="episode-title">{episode.data.title}</h1>
-        <div class="header-accent"></div>
-      </div>
-    </div>
-  </header>
-      <p class="episode-teaser">{episode.data.teaser || description}</p>
-      <p class="episode-credit">
-        Hosted by{" "}
-        {hosts.map((host, index) => (
-          <><a href={hostPath(host)}>{host.data.name}</a>{index < hosts.length - 1 && ", "}</>
-        ))}
-      </p>
-      {guests.length > 0 && (
-        <p class="episode-credit">
-          Featuring{" "}
-          {guests.map((guest, index) => (
-            <><a href={guest.url}>{guest.name}</a>{guest.intro && ` (${guest.intro})`}{index < guests.length - 1 && ", "}</>
-          ))}
-        </p>
-      )}
-    </div>
+        <div class="episode-accent" aria-hidden="true"></div>
+        <p class="episode-teaser">{episode.data.teaser || description}</p>
 
-    {
-      embedUrl && (
-        <div class="episode-sidebar">
+        {guests.length > 0 && (
+          <p class="episode-credit">
+            Featuring{" "}
+            {guests.map((guest, index) => (
+              <><a href={guest.url}>{guest.name}</a>{guest.intro && ` (${guest.intro})`}{index < guests.length - 1 && ", "}</>
+            ))}
+          </p>
+        )}
+      </header>
+
+      {embedUrl && (
+        <div class="episode-video">
           <YouTubePlayer
             videoId={videoId!}
             title={`Watch episode ${episode.data.number}: ${episode.data.title}`}
           />
         </div>
-      )
-    }
-      <div class="episode-actions">
+      )}
+    </div>
+
+    <div class="episode-actions">
       <div class="listen-section">
-        <h3 class="section-heading">Listen</h3>
+        <h2 class="action-label">Listen</h2>
         <div class="listen-links">
-          {
-            episode.data.youtube && (
-              <a href={episode.data.youtube} target="_blank" title="Listen on YouTube">
-                <Image src={youtubeIcon} alt="YouTube" />
-                <span>YouTube</span>
-              </a>
-            )
-          }
-          {
-            episode.data.apple && (
-              <a href={episode.data.apple} target="_blank" title="Listen on Apple Podcasts">
-                <Image src={appleIcon} alt="Apple Podcasts" />
-                <span>Apple</span>
-              </a>
-            )
-          }
-          {
-            episode.data.spotify && (
-              <a href={episode.data.spotify} target="_blank" title="Listen on Spotify">
-                <Image src={spotifyIcon} alt="Spotify" />
-                <span>Spotify</span>
-              </a>
-            )
-          }
+          {episode.data.youtube && (
+            <a href={episode.data.youtube} target="_blank" rel="noopener" title="Listen on YouTube">
+              <Image src={youtubeIcon} alt="" />
+              <span>YouTube</span>
+            </a>
+          )}
+          {episode.data.apple && (
+            <a href={episode.data.apple} target="_blank" rel="noopener" title="Listen on Apple Podcasts">
+              <Image src={appleIcon} alt="" />
+              <span>Apple</span>
+            </a>
+          )}
+          {episode.data.spotify && (
+            <a href={episode.data.spotify} target="_blank" rel="noopener" title="Listen on Spotify">
+              <Image src={spotifyIcon} alt="" />
+              <span>Spotify</span>
+            </a>
+          )}
           {episode.data.audio && (
             <a href={episode.data.audio} target="_blank" rel="noopener" title="Open episode audio (MP3)">
-              MP3 audio
+              <Image src={audioIcon} alt="" />
+              <span>MP3 Audio</span>
             </a>
           )}
         </div>
       </div>
 
       <div class="share-section">
-        <h3 class="section-heading">Share</h3>
+        <h2 class="action-label">Share</h2>
         <div class="share-actions" data-episode-title={episode.data.title}>
-          <a
-            title="Share on X" aria-label="Share on X"
-            target="_blank"
-            data-share-platform="x"
-            href={Astro.url.pathname}
-          >
+          <a title="Share on X" aria-label="Share on X" target="_blank" rel="noopener" data-share-platform="x" href={Astro.url.pathname}>
             <Image src={xIcon} alt="" />
+            <span>X</span>
           </a>
-          <a
-            title="Share on LinkedIn" aria-label="Share on LinkedIn"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-share-platform="linkedin"
-            href={Astro.url.pathname}
-          >
+          <a title="Share on LinkedIn" aria-label="Share on LinkedIn" target="_blank" rel="noopener" data-share-platform="linkedin" href={Astro.url.pathname}>
             <Image src={linkedinIcon} alt="" />
+            <span>LinkedIn</span>
           </a>
-          <a
-            title="Share via email" aria-label="Share via email"
-            data-share-platform="email"
-            href={Astro.url.pathname}
-          >
+          <a title="Share via email" aria-label="Share via email" target="_blank" data-share-platform="email" href={Astro.url.pathname}>
             <Image src={emailIcon} alt="" />
+            <span>Email</span>
           </a>
-          <a
-            title="Share on Facebook" aria-label="Share on Facebook"
-            target="_blank"
-            data-share-platform="facebook"
-            href={Astro.url.pathname}
-          >
+          <a title="Share on Facebook" aria-label="Share on Facebook" target="_blank" rel="noopener" data-share-platform="facebook" href={Astro.url.pathname}>
             <Image src={facebookIcon} alt="" />
+            <span>Facebook</span>
           </a>
           <div class="copy-link-container">
-            <button
-              title="Copy Episode Link" aria-label="Copy Episode Link"
-              class="copy-episode-link-action"
-              type="button"
-            >
+            <button title="Copy Episode Link" aria-label="Copy Episode Link" class="copy-episode-link-action" type="button">
               <Image src={linkIcon} alt="" />
+              <span>Copy Link</span>
             </button>
             <div id="copy-link-status" role="status" aria-live="polite"></div>
           </div>
         </div>
       </div>
-      </div>
-
-    <div class="episode-extras">
-      {
-        timestamps.length > 0 && (
-          <section class="timestamps-section" aria-labelledby="timestamps-heading">
-            <h2 class="section-heading" id="timestamps-heading">Timestamps</h2>
-            <ul class="timestamp-list">
-              {timestamps.map((chapter) => (
-                <li>
-                  <a href={chapter.url} target="_blank" rel="noopener noreferrer">
-                    <span class="timestamp-time">{chapter.start}</span>
-                    <span>{chapter.title}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )
-      }
-      <h2 class="section-heading">Full Description</h2>
-      <p class="episode-description">
-        {episode.data.description}
-      </p>
-
-      <div class="episode-links-section">
-         <h2 class="section-heading">Links</h2>
-         <ul class="episode-links">
-           {
-             episode.data.links.map((link) => (
-               <li>
-                 <a href={link.url} target="_blank">
-                   {link.text}
-                 </a>
-               </li>
-             ))
-           }
-         </ul>
-       </div>
     </div>
 
-    <nav class="episode-nav">
-      {
-        previous && (
-          <a
-            href={"/episodes/" + previous.data.number}
-            class="previous-episode-nav-link"
-          >
-            <span>
-              ep. {previous.data.number}: {previous.data.title}
-            </span>
-          </a>
-        )
-      }
-      {
-        next && (
-          <a
-            href={"/episodes/" + next.data.number}
-            class="next-episode-nav-link"
-          >
-            <span>
-              ep. {next.data.number}: {next.data.title}
-            </span>
-          </a>
-        )
-      }
+    <div class="episode-extras">
+      {timestamps.length > 0 && (
+        <section class="timestamps-section" aria-labelledby="timestamps-heading">
+          <h2 class="episode-section-title" id="timestamps-heading">Timestamps</h2>
+          <ul class="timestamp-list">
+            {timestamps.map((chapter) => (
+              <li>
+                <a href={chapter.url} target="_blank" rel="noopener noreferrer">
+                  <span class="timestamp-time">{chapter.start}</span>
+                  <span>{chapter.title}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section class="description-section" aria-labelledby="description-heading">
+        <h2 class="episode-section-title" id="description-heading">Episode Summary</h2>
+        <div class="episode-description">
+          {episode.data.description.trim().split(/\r?\n\s*\r?\n/).map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </section>
+
+      {episode.data.links.length > 0 && (
+        <section class="episode-links-section" aria-labelledby="episode-links-heading">
+          <h2 class="episode-section-title" id="episode-links-heading">Links</h2>
+          <ul class="episode-links">
+            {episode.data.links.map((link) => (
+              <li><a href={link.url} target="_blank" rel="noopener">{link.text}</a></li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+
+    <nav class="episode-nav" aria-label="Episode navigation">
+      {previous && (
+        <a href={`/episodes/${previous.data.number}/`} class="episode-nav-link previous-episode-nav-link">
+          <span class="episode-nav-arrow" aria-hidden="true">←</span>
+          <span class="episode-nav-text">
+            <span class="episode-nav-label">Previous episode</span>
+            <span class="episode-nav-title">{previous.data.title}</span>
+          </span>
+        </a>
+      )}
+      {next && (
+        <a href={`/episodes/${next.data.number}/`} class="episode-nav-link next-episode-nav-link">
+          <span class="episode-nav-text">
+            <span class="episode-nav-label">Next episode</span>
+            <span class="episode-nav-title">{next.data.title}</span>
+          </span>
+          <span class="episode-nav-arrow" aria-hidden="true">→</span>
+        </a>
+      )}
     </nav>
   </main>
 
@@ -337,34 +288,34 @@ const structuredData = episodeStructuredData(
 </script>
 
 <style>
-  .episode-header {
-    margin-bottom: 1.5rem;
-    color: var(--base-color-dark);
+  .episode-page {
+    --episode-border: #e2dbd3;
+    --episode-muted: #66616b;
+    --episode-gap: clamp(2rem, 4vw, 4rem);
+    margin: clamp(1.5rem, 3.5vw, 2.75rem) auto 0;
   }
 
-  main {
-    width: var(--content-width);
-    max-width: var(--max-width);
-    margin: 2.5rem auto 0;
-  }
-
-  .episode-number-display {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.75rem 1.5rem;
-    margin-bottom: 1rem;
-    font-size: 1.125rem;
+  .episode-breadcrumbs {
+    margin-bottom: clamp(1rem, 2.5vw, 1.75rem);
   }
 
   .episode-breadcrumbs ol {
     display: flex;
     flex-wrap: wrap;
     gap: 0.35rem 0.6rem;
-    margin: 0 0 1rem;
+    margin: 0;
     padding: 0;
     list-style: none;
     font-size: 0.875rem;
+    color: var(--episode-muted);
+  }
+
+  .episode-breadcrumbs a {
+    color: var(--episode-muted);
+  }
+
+  .episode-breadcrumbs a:hover {
+    color: var(--primary-color-dark);
   }
 
   .episode-breadcrumbs li + li::before {
@@ -373,184 +324,171 @@ const structuredData = episodeStructuredData(
     color: var(--base-color-light);
   }
 
-  .episode-duration {
-    color: #66616b;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .episode-number {
-    color: var(--primary-color-dark);
+  .episode-breadcrumbs [aria-current="page"] {
+    color: var(--base-color);
     font-weight: 500;
   }
 
-  .episode-date {
-    color: #66616b;
-  }
-
-  .episode-date-group {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 1.5rem;
-    white-space: nowrap;
-    color: #66616b;
-  }
-
-  .episode-title {
-    max-width: 24ch;
-    font-size: clamp(2rem, 3vw, 3rem);
-    font-weight: 200;
-    margin: 0;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-    text-wrap: balance;
-  }
-
-  .header-accent {
-    width: 60px;
-    height: 4px;
-    background: var(--primary-color);
-    border-radius: 2px;
-    margin-top: 1.5rem;
-  }
-
-  main {
+  .episode-hero {
     display: grid;
-    grid-template-areas:
-      "content sidebar"
-      "actions actions"
-      "extras extras"
-      "nav nav";
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: start;
-    gap: 2.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: var(--episode-gap);
   }
 
-  main.without-video {
-    grid-template-areas: "content" "actions" "extras" "nav";
+  .episode-hero.without-video {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .episode-content {
-    grid-area: content;
-    align-self: start;
+  .episode-header {
+    min-width: 0;
+    padding-block: 0.25rem;
+    color: var(--base-color-dark);
+  }
+
+  .episode-title {
+    max-width: 25ch;
+    font-size: var(--font-size-page-title);
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
   }
 
   .episode-teaser {
-    margin: 0;
-    font-size: clamp(1.4rem, 2vw, 1.875rem);
+    max-width: 56ch;
+    margin: 1.25rem 0 0;
+    font-size: var(--font-size-lead);
+    line-height: 1.6;
+    color: var(--base-color);
+  }
+
+  .episode-metadata {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.375rem 0.65rem;
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
     line-height: 1.55;
-    color: var(--base-color-dark);
+    color: var(--episode-muted);
+  }
+
+  .episode-accent {
+    width: 3.5rem;
+    height: 0.25rem;
+    margin-top: 0.9rem;
+    border-radius: 2px;
+    background: var(--primary-color);
   }
 
   .episode-credit {
     margin: 1rem 0 0;
-    font-size: 1rem;
+    font-size: 0.9375rem;
+    color: var(--episode-muted);
   }
 
-  .episode-sidebar {
-    grid-area: sidebar;
+  .episode-credit a {
+    font-weight: 500;
+  }
+
+  .episode-duration {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .episode-video {
     min-width: 0;
-    align-self: center;
   }
 
   .episode-actions {
-    grid-area: actions;
     display: flex;
     flex-wrap: wrap;
-    align-items: stretch;
+    align-items: start;
     gap: 1rem;
-    margin-bottom: 2rem;
+    margin-top: 2rem;
+  }
+
+  .action-label {
+    margin: 0;
+    color: var(--base-color);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+    text-transform: none;
   }
 
   .listen-section,
   .share-section {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    display: grid;
     gap: 0.5rem;
     max-width: 100%;
     padding: 1rem 1.5rem;
     border-radius: 8px;
     background: #f4ede5;
-    color: var(--base-color);
   }
 
-  .episode-actions .section-heading {
-    margin: 0;
-    font-size: 0.8125rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    color: #66616b;
-    text-decoration: none;
-  }
-
-  .share-actions,
-  .listen-links {
+  .listen-links,
+  .share-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.75rem 1.5rem;
-    font-size: 1rem;
+    gap: 0.375rem 1rem;
   }
 
-  .share-actions a,
   .listen-links a,
+  .share-actions a,
   .copy-episode-link-action {
     display: inline-flex;
     align-items: center;
-    gap: 0.45em;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 3rem;
     color: var(--base-color);
     text-decoration: none;
-    min-height: 2.75rem;
-    padding: 0.5rem 0;
-    line-height: 1.5;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.4;
+    border-radius: 6px;
   }
 
-  .listen-links img,
-  .share-actions img {
-    height: 1.25em;
-    width: 1.25em;
-    filter: none;
-    display: block;
-    flex-shrink: 0;
-  }
-
-  .copy-episode-link-action {
-    background: none;
-    border: none;
-    cursor: pointer;
-    font: inherit;
-    text-align: left;
-  }
-
-  .share-actions {
-    gap: 0.25rem;
-  }
-
+  .listen-links a,
   .share-actions a,
-  .share-actions button {
-    justify-content: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    padding: 0.5rem;
-    border-radius: 50%;
+  .copy-episode-link-action {
+    padding: 0.375rem 0;
   }
 
-  .episode-actions a:hover,
-  .episode-actions button:hover {
+  .listen-links a:hover,
+  .listen-links a:focus-visible,
+  .share-actions a:hover,
+  .share-actions a:focus-visible,
+  .copy-episode-link-action:hover,
+  .copy-episode-link-action:focus-visible {
     color: var(--primary-color-dark);
     text-decoration: underline;
   }
 
-  .share-actions a:hover,
-  .share-actions button:hover {
-    background: #e8ddd0;
+  .listen-links img,
+  .share-actions img {
+    display: block;
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
   }
 
-  .episode-actions a:focus-visible,
-  .episode-actions button:focus-visible {
-    outline: 2px solid var(--primary-color-light);
-    outline-offset: 4px;
+  .copy-episode-link-action {
+    border: 0;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .episode-page a:focus-visible,
+  .episode-page button:focus-visible {
+    outline: 2px solid var(--primary-color-dark);
+    outline-offset: 3px;
   }
 
   .copy-link-container {
@@ -560,7 +498,7 @@ const structuredData = episodeStructuredData(
   #copy-link-status {
     position: absolute;
     bottom: calc(100% + 0.5rem);
-    left: 0;
+    right: 0;
     z-index: 1;
     width: max-content;
     max-width: min(18rem, 75vw);
@@ -579,130 +517,181 @@ const structuredData = episodeStructuredData(
   }
 
   .episode-extras {
-    grid-area: extras;
-    width: 100%;
-    max-width: 75ch;
+    display: grid;
+    min-width: 0;
+    max-width: 72ch;
+    gap: 2.5rem;
+    margin-top: clamp(2rem, 4.5vw, 3rem);
   }
 
-  .episode-extras .section-heading {
-    margin-top: 0;
+  .episode-section-title {
+    margin: 0 0 0.9rem;
+    color: var(--base-color-dark);
+    font-size: var(--font-size-section-title);
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+    text-decoration: none;
+    text-transform: none;
   }
 
   .episode-description {
-    white-space: pre-line;
-    margin: 0;
-    font-size: clamp(1.125rem, 1.4vw, 1.375rem);
+    font-size: var(--font-size-body);
     line-height: 1.75;
+    overflow-wrap: break-word;
   }
 
-  .timestamps-section {
-    margin-bottom: 2.5rem;
+  .episode-description p {
+    margin: 0 0 1.15em;
+    white-space: pre-line;
+  }
+
+  .episode-description p:last-child {
+    margin-bottom: 0;
+  }
+
+  .timestamp-list,
+  .episode-links {
+    margin: 0;
+    font-size: var(--font-size-body);
+    line-height: 1.6;
   }
 
   .timestamp-list {
-    list-style: disc;
-    margin: 0;
-    padding-left: 1.5em;
+    list-style: none;
+    padding: 0;
   }
 
-  .timestamp-list a {
-    display: flex;
-    align-items: baseline;
-    gap: 1rem;
-    padding: 0.5rem 0;
-    line-height: 1.5;
-  }
-
-  .timestamp-time {
-    flex-shrink: 0;
-    min-width: 5ch;
-    font-variant-numeric: tabular-nums;
-    font-weight: 500;
-  }
-
-  .episode-links-section {
-    margin-top: 2.5rem;
-  }
-
-  .episode-links {
-    margin: 1rem 0 0;
-    padding-left: 1.25em;
+  .timestamp-list a,
+  .episode-links a {
+    color: var(--primary-color-dark);
     overflow-wrap: anywhere;
   }
 
-  .episode-links li {
-    margin-bottom: 0.75rem;
+  .timestamp-list a {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.65rem;
+    padding: 0.35rem 0;
+  }
+
+  .timestamp-time {
+    min-width: 5ch;
+    color: var(--primary-color-dark);
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+
+  .timestamp-list a:hover,
+  .episode-links a:hover {
+    color: var(--primary-color-dark);
+    text-decoration: underline;
+  }
+
+  .episode-links {
+    padding-left: 1.25rem;
+  }
+
+  .episode-links li + li {
+    margin-top: 0.5rem;
   }
 
   .episode-nav {
-    grid-area: nav;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
   }
 
-  [class$="episode-nav-link"] {
-    display: inline-flex;
+  .episode-nav-link {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
-    gap: 0.35em;
-    width: 33%;
+    justify-self: start;
+    gap: 0.75rem;
+    width: min(100%, 24rem);
+    min-width: 0;
+    min-height: 5rem;
+    padding: 1rem;
+    border: 1px solid var(--episode-border);
+    border-radius: 8px;
+    background: white;
+    font-size: 1rem;
+    line-height: 1.4;
+    font-weight: 500;
+    color: var(--base-color-dark);
+    overflow-wrap: anywhere;
+  }
+
+  .episode-nav-link:hover,
+  .episode-nav-link:focus-visible {
+    color: var(--primary-color-dark);
+    border-color: var(--primary-color);
+    background: #fff3e8;
+    text-decoration: none;
+  }
+
+  .episode-nav-text {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .episode-nav-label {
+    font-size: 0.875rem;
     font-weight: 400;
-
-    &::before,
-    &::after {
-      display: inline-block;
-      vertical-align: 0.1em;
-      font-weight: 500;
-      font-size: 1.5em;
-      font-family: monospace;
-    }
-
-    & span {
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 3;
-      overflow: hidden;
-    }
+    color: var(--episode-muted);
   }
 
-  .previous-episode-nav-link::before {
-    content: "\2190";
-    margin-left: -0.85em;
+  .episode-nav-arrow {
+    font-size: 1.5rem;
+    color: var(--primary-color-dark);
+    line-height: 1;
+  }
+
+  .episode-nav-title {
+    font-weight: 600;
   }
 
   .next-episode-nav-link {
-    margin-left: auto;
-
-    &::after {
-      content: "\2192";
-      margin-right: -0.85em;
-    }
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-column: 2;
+    justify-self: end;
+    text-align: right;
   }
 
-  @media (max-width: 900px) {
-    main {
-      grid-template-areas: "content" "sidebar" "actions" "extras" "nav";
+  @media (max-width: 850px) {
+    .episode-hero {
       grid-template-columns: minmax(0, 1fr);
-      gap: 2rem;
+      gap: 1.5rem;
     }
 
-    .episode-actions {
-      gap: 1rem;
+    .episode-title {
+      max-width: 28ch;
     }
+
   }
 
   @media (max-width: 600px) {
-    .episode-header {
-      margin-bottom: 1.5rem;
+    .episode-nav {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+
+    .next-episode-nav-link {
+      grid-column: 1;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .episode-page {
+      margin-top: 1.25rem;
     }
 
     .listen-section,
     .share-section {
-      padding: 1rem;
-    }
-
-    .listen-links {
-      gap: 0.5rem 1rem;
+      padding: 0.875rem 1rem;
     }
   }
 </style>

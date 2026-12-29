@@ -27,7 +27,7 @@ const latestEpisode = (episodes ?? []).shift();
     <div class="hero-content">
       <div class="show-intro">
         <h1>Devs in the Loop</h1>
-        <p class="tagline">{tagline} Formerly {podcast.formerName}.</p>
+        <p class="tagline">{tagline}</p>
         <p class="byline">
           Hosted by{" "}
           {
@@ -80,10 +80,6 @@ const latestEpisode = (episodes ?? []).shift();
 </Layout>
 
 <style>
-  main {
-    max-width: 100rem;
-  }
-
   .hero {
     background: var(--base-color-dark);
     color: var(--off-white);
@@ -95,7 +91,7 @@ const latestEpisode = (episodes ?? []).shift();
     align-items: center;
     gap: clamp(1rem, 3.5vw, 3.5rem);
     width: var(--content-width);
-    max-width: 72rem;
+    max-width: var(--max-width);
     margin-inline: auto;
     padding-block: clamp(2.5rem, 6vw, 5.5rem);
   }
