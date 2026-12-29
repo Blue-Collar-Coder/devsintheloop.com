@@ -22,6 +22,7 @@ const episodes = defineCollection({
     teaser: z.string().optional(),
     description: z.string(),
     duration: z.string().regex(/^\d+(?::[0-5]\d){1,2}$/),
+    relatedEpisodes: z.array(z.number().int().positive()).optional(),
     chapters: z
       .array(
         z.object({

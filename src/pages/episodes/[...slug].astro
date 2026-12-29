@@ -21,19 +21,31 @@ interface Props {
   episode: CollectionEntry<"episodes">;
   previous?: CollectionEntry<"episodes">;
   next?: CollectionEntry<"episodes">;
+  related: CollectionEntry<"episodes">[];
 }
 
 export async function getStaticPaths() {
   const entries = await getCollection("episodes");
   entries.sort((a, b) => a.data.number - b.data.number);
+  const episodesByNumber = new Map(entries.map((entry) => [entry.data.number, entry]));
 
-  return entries.map((episode, index, arr) => ({
-    params: { slug: String(episode.data.number) },
-    props: { episode, previous: arr[index - 1], next: arr[index + 1] }
-  }));
+  return entries.map((episode, index, arr) => {
+    const related = [...new Set(episode.data.relatedEpisodes ?? [])].map((number) => {
+      const entry = episodesByNumber.get(number);
+      if (!entry || entry.id === episode.id) {
+        throw new Error(`Episode ${episode.data.number} has an invalid related episode: ${number}`);
+      }
+      return entry;
+    });
+
+    return {
+      params: { slug: String(episode.data.number) },
+      props: { episode, previous: arr[index - 1], next: arr[index + 1], related }
+    };
+  });
 }
 
-const { episode, previous, next } = Astro.props;
+const { episode, previous, next, related } = Astro.props;
 const youtubeUrl = episode.data.youtube ? new URL(episode.data.youtube) : undefined;
 const videoId = youtubeUrl?.hostname === "youtu.be"
   ? youtubeUrl.pathname.slice(1)
@@ -218,6 +230,17 @@ const structuredData = episodeStructuredData(
           <ul class="episode-links">
             {episode.data.links.map((link) => (
               <li><a href={link.url} target="_blank" rel="noopener">{link.text}</a></li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {related.length > 0 && (
+        <section aria-labelledby="related-episodes-heading">
+          <h2 class="episode-section-title" id="related-episodes-heading">Related Episodes</h2>
+          <ul class="episode-links">
+            {related.map((entry) => (
+              <li><a href={`/episodes/${entry.data.number}/`}>{entry.data.title}</a></li>
             ))}
           </ul>
         </section>

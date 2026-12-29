@@ -1,5 +1,9 @@
 number: 159
 type: news
+relatedEpisodes:
+  - 174
+  - 163
+  - 169
 title: Is AI Making Us Worse Devs?
 date: 2026-08-31
 teaser: >

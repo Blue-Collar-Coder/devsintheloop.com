@@ -1,5 +1,10 @@
 number: 174
 type: news
+relatedEpisodes:
+  - 170
+  - 159
+  - 171
+  - 163
 title: "The End of the Front-End Developer"
 date: 2026-12-21
 teaser: >

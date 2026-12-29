@@ -1,5 +1,9 @@
 number: 163
 type: news
+relatedEpisodes:
+  - 129
+  - 174
+  - 159
 title: Do Frameworks Still Matter Anymore?
 date: 2026-09-28
 teaser: >

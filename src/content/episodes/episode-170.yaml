@@ -1,5 +1,9 @@
 number: 170
 type: news
+relatedEpisodes:
+  - 169
+  - 174
+  - 159
 title: "Tech Is Still Hiring... Just Not You"
 date: 2026-11-16
 teaser: >

@@ -1,5 +1,9 @@
 number: 154
 type: topic
+relatedEpisodes:
+  - 167
+  - 171
+  - 159
 title: How Not to Drown in AI Code Reviews
 date: 2026-07-21
 teaser: >

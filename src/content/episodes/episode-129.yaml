@@ -1,5 +1,9 @@
 number: 129
 type: news
+relatedEpisodes:
+  - 163
+  - 159
+  - 174
 title: The Era of Humans Writing Code is Over
 date: 2026-01-26
 teaser: >

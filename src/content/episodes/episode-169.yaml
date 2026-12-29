@@ -1,5 +1,9 @@
 number: 169
 type: news
+relatedEpisodes:
+  - 170
+  - 174
+  - 159
 title: "How the Heck Do We Hire Developers in 2026?"
 date: 2026-11-09
 teaser: >

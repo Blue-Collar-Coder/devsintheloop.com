@@ -1,5 +1,9 @@
 number: 167
 type: news
+relatedEpisodes:
+  - 154
+  - 171
+  - 159
 title: "AI is Making Code Reviews Worse"
 date: 2026-10-26
 teaser: >

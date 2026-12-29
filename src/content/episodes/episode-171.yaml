@@ -1,5 +1,10 @@
 number: 171
 type: news
+relatedEpisodes:
+  - 154
+  - 167
+  - 174
+  - 164
 title: "Can We Fix AI Coding Burnout?"
 date: 2026-11-23
 teaser: >
