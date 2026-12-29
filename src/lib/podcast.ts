@@ -80,7 +80,7 @@ export function isoDuration(duration: string) {
 export function episodeBreadcrumbs(number: number) {
   return [
     { name: "Home", path: "/" },
-    { name: "Episodes", path: "/all/" },
+    { name: "Episodes", path: "/episodes/" },
     { name: `Episode ${number}`, path: `/episodes/${number}/` }
   ];
 }
