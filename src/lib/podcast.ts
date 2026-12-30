@@ -126,7 +126,7 @@ export function episodeStructuredData(
       description: episode.teaser?.trim() || description,
       thumbnailUrl: video.thumbnailUrl,
       // The episode's release date is the available publication date for its video.
-      uploadDate: datePublished,
+      uploadDate: episode.date.toISOString(),
       embedUrl: video.embedUrl,
       url: episode.youtube,
       creator: people.map((person) => ({ "@id": person["@id"] })),
